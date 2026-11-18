@@ -9,7 +9,12 @@ assert(!/CampNou|Back to the pitch|_next\//.test(home), 'Stadium must not remain
 assert(home.includes('soccer.css'));
 assert.equal(home, readFileSync(join(root, 'portfolio/index.html'), 'utf8'));
 for (const path of ['experience.html', 'portfolio/experience.html']) {
-  assert(readFileSync(join(root, path), 'utf8').includes('Research Assistant — Morgan State University'));
+  const experience = readFileSync(join(root, path), 'utf8');
+  assert(experience.includes('Undergraduate Student Researcher — Morgan State University'));
+  assert(experience.includes('Pattern Recognition &amp; Machine Learning Laboratory'));
+  assert(experience.includes('https://timothyoladunni.com/lab.html#members'));
+  assert(experience.includes('ORBIL-AI'));
+
 }
 const pages = [];
 function walk(dir) { for (const e of readdirSync(dir, {withFileTypes:true})) { const p=join(dir,e.name); if(e.isDirectory()) walk(p); else if(p.endsWith('.html')) pages.push(p); } }
